@@ -16,12 +16,12 @@ The scene includes graded terrain, a street strip, driveway, front steps and wal
 
 A main-level porch and deck remain above the lower yard. Four authored front steps connect the porch to the front grade; a ramped driveway connects the garage grade to the street context. Existing garage and rear basement walls have been segmented around their modeled doors, with door collision still active. The rear deck is not given an unsupported invented staircase.
 
-Street context is excluded from ground-level photo projection. The status explicitly says aerial imagery only. Fifteen source views can project onto other demo areas. Rendering remains an experimental photo/geometry approximation with warping and seams; the added exterior does not solve calibration.
+Street context has aerial reference only. Full-room photo projection has been removed throughout the app to eliminate duplicate imagery. Exterior surfaces use solid modeled materials and small photo-derived finish samples; geometry and camera calibration remain unverified.
 
 SHR3- identifiers separate revised geometry from older saved records; previous records remain stored.
 
 ## Verification
 
-38 JavaScript tests pass, including terrain grades, front-step elevation, continuous street-to-yard movement, basement levels and generated room arrivals. Browser checks verified street-to-yard walking, front-step ascent, opening the modeled front door and continuing inside, backyard/deck/garage context, the aerial-only street label, 15 mapped source views and no browser console errors.
+37 JavaScript tests pass, including terrain grades, front-step elevation, continuous street-to-yard movement, basement levels and generated room arrivals. Browser checks verified street-to-yard walking, front-step ascent, opening the modeled front door and continuing inside, backyard/deck/garage context, the aerial-only street label and no browser console errors.
 
 The software does not calculate attacker paths, forced-entry methods, weapon positions or protective performance from this context.

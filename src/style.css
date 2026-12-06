@@ -13,4 +13,4 @@
 
 .scan-label b{font-weight:inherit}@media(max-width:720px){#appearance-status{display:none}}
 
-.room-navigation #photo-overlay{margin-bottom:6px}#photo-overlay[aria-pressed=true]{border-color:#76b7c6;background:#173c4a}@media(max-width:720px){.room-navigation #room-photos{display:none}.room-navigation #photo-overlay{min-height:40px}}
+@media(max-width:720px){.room-navigation #room-photos{display:none}}

@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 38,
+  "javascriptTests": 37,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -38,14 +38,12 @@
     "Camera position retained across hologram/solid appearance switch",
     "Solid-home basement stair descent and ascent",
     "Four CORS photo-derived finish textures loaded without console errors",
-    "Twelve reference photo projections loaded",
-    "Projection shader compilation without console errors",
-    "Continuous movement with projected imagery",
-    "Photo overlay comparison toggle",
     "Continuous street-to-front-yard movement",
     "Front-yard porch-step ascent and open-door transition inside",
     "Backyard, deck and garage exterior context",
-    "Aerial-only street labeling"
+    "Aerial-only street labeling",
+    "Single modeled scene without full-room projection: living movement/turning, wide-screen stairs, full descent/ascent, backyard movement/turning",
+    "Appearance switching retained minimap position; five surface finishes loaded; no console errors"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {
@@ -58,18 +56,14 @@
   "continuous3DHome": {
     "slideshowRemoved": true,
     "appearanceOnlySwitch": true,
-    "photoFinishTexturesLoaded": 4,
+    "photoFinishTexturesLoaded": 5,
     "realWorldDimensionsVerified": false
   },
   "photoProjection": {
-    "sourceViews": 15,
-    "cameraPoses": "Authored estimates; uncalibrated",
-    "gapFill": "Underlying inferred 3D finishes",
-    "knownLimitations": [
-      "Photo/geometry misalignment",
-      "Warping and seams during motion",
-      "Unseen details not recovered"
-    ]
+    "enabled": false,
+    "removedReason": "Uncalibrated source cameras and approximate geometry produced duplicate room content",
+    "replacement": "One solid modeled scene with small photo-derived surface finishes; original photographs remain separate references",
+    "geometryCalibrated": false
   },
   "exteriorContext": {
     "walkable": true,

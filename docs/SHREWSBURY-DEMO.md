@@ -35,7 +35,7 @@ Load Zillow home demo restores the default scene without deleting a saved import
 
 ## Verification
 
-38 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
+37 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
 
 ## Continuous 3D construction
 
@@ -47,8 +47,8 @@ Browser checks verified continuous W movement using a changing minimap coordinat
 
 The revised solid geometry uses SHR3- identifiers; previous demo records remain stored without being assigned to different components.
 
-## Photo overlays and inferred pixel coverage
+## Overlapping imagery fix
 
-The current prototype uses one original source view for each of the 15 photographically referenced groups. Estimated reference cameras use the authored room arrival and yaw. These are not recovered poses. Each source camera records scene depth; the projection shader checks source-view visibility, blends at image borders and crossfades between room sources. Projection confidence falls away from a reference viewpoint to reduce stretched pixels. Neutral photo-derived finishes remain beneath every overlay, filling unsupported coverage continuously.
+Full-room projection and its toggle were removed because uncalibrated photo cameras and approximate geometry produced phantom stairs, walls and cabinets. Continuous walking now uses a single modeled scene with five photo-derived surface finishes; source photographs remain separate references. This is a clean modeled view, not an accurate photorealistic reconstruction.
 
-The on/off control compares this projection with the underlying inferred model. Environment reflections support metal/glass appearance. Shader rendering, all 15 loaded sources, continuous camera movement and the comparison control were checked in the browser without console errors. Initial and moving views still show alignment artifacts. This is not a fully lifelike or dimensionally validated reconstruction.
+Browser checks covered living-area movement and turning, wide-screen stair views, full basement descent and ascent, backyard movement and turning, and hologram/solid switching with an unchanged minimap coordinate. Five surface textures loaded and no console errors were recorded. The layout, materials and dimensions remain unverified.

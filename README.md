@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-38 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+37 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -63,14 +63,14 @@ The authored mesh now includes a main-level ceiling, closed side-wall window bay
 
 Five small finish samples are drawn from original listing images at runtime using the source CDN's CORS permission. These visual samples and neutral appearance fallbacks never populate measured material or protective-performance fields. The 3D scene is not a photogrammetrically validated reconstruction.
 
-## Photo projection prototype
+## Single-scene rendering
 
-The 3D home now supports an optional Photo overlay. Fifteen original listing views are projected from authored camera estimates onto the scene. Source-view depth snapshots limit projection through opaque geometry; viewport-edge blending and room transitions combine photo coverage with inferred surface finishes. Coverage is reduced away from each estimated reference viewpoint to limit stretching. Uncovered pixels retain the underlying rendered model rather than becoming blank. Environment reflections improve the neutral material fallback.
+Full-room photo projection has been removed. Estimated photo cameras did not match the authored geometry, producing duplicate stairs, cabinets and walls while moving. Solid mode now renders only the modeled surfaces with small photo-derived finish textures and environment reflections. Original room photographs remain available through Photo references.
 
-This is an experimental visual approximation. Camera poses and geometry are uncalibrated, so warping, seams and mismatches remain visible during movement. It is not validated photogrammetry or recovery of unseen details. A continuous overlapping capture or usable scan is needed for an accurate lifelike free-view reconstruction. Projection never updates measured construction or protective-performance records.
+This fixes the overlapping imagery; it does not calibrate the mesh or recover unseen details. Accurate lifelike free-view reconstruction still requires suitable overlapping captures and calibrated geometry.
 
 ## Walkable exterior context
 
 The demo now includes authored front-yard and backyard terrain, a sloped garage driveway, porch steps, walkways, trees/shrubs, fence context and an unmarked street surface. Choose Front yard, Backyard, Driveway or Street context in the room selector, or walk outside through the modeled doors. Ground elevation, door collision and continuous walking remain active.
 
-Exterior appearances reference listing photos 1-3 and 28-31. Street ground-level details, parcel boundaries, neighbor geometry, dimensions and grades are not verified. The street has aerial reference only and is deliberately excluded from ground-level photo projection. No intrusion paths, forced-entry procedures or tactical planning algorithms are implemented. See [exterior scope](docs/EXTERIOR-DEMO.md).
+Exterior appearances reference listing photos 1-3 and 28-31. Street ground-level details, parcel boundaries, neighbor geometry, dimensions and grades are not verified. The street has aerial reference only; its ground-level appearance is inferred. No intrusion paths, forced-entry procedures or tactical planning algorithms are implemented. See [exterior scope](docs/EXTERIOR-DEMO.md).
