@@ -70,3 +70,13 @@ The stair flight now uses tread elevations and an upper landing. Ascending/desce
 Surface inspection includes findings for that surface, including open-state review. Geometry IDs were revised, so updated sample notes use a new local namespace; prior notes are retained in the earlier namespace rather than attached to the wrong surface.
 
 Six automated tests cover assessment rules, stair ascent/descent, side-entry/drop prevention, and height-aware obstacle collision. Imported GLB collision remains a separate outstanding feature.
+
+## Evidence engine, ingestion and geometry
+
+- Materials & evidence opens a seed material catalog with primary-source links, layer thickness records, construction year/region context and framing dimensions (wall thickness, joist width/depth/spacing/span). Records can be associated with the selected sample surface.
+- Historical year/decade coverage is a research index from 1000–2027, not a completed prevalence database. No unsupported year-by-year popularity or thickness defaults are supplied; 2027 is marked future rather than observed.
+- Blueprint PDFs/images can be stored locally as references. Automatic drawing interpretation, scale calibration and alignment to a reconstructed model are not implemented.
+- Prepare frames decodes an image or samples up to 24 video frames at up to 1024 px, stores JPEG frame blobs and brightness checks locally. Brightness is not a complete reconstruction-quality assessment. Camera calibration, pose estimation, meshing and reconstruction remain outstanding.
+- Measure mode supports three surface picks for distances, an angle and triangle area. Coordinates are in model units, with unverified real-world scale.
+- Assembly totals require supplied thickness measurements and evidence. No ballistic resistance, shot-path optimization, penetration predictions, structural capacity or instructions for intrusion are generated.
+- Twelve automated tests cover rules, material-evidence boundaries, geometry and navigation. Media codecs and device storage need browser testing on target devices.
