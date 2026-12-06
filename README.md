@@ -60,3 +60,13 @@ Current rules operate on explicit records and user reports. Unknown materials re
 ## Source reference
 
 [Owner-selected demo listing](https://www.zillow.com/homedetails/6409-Shrewsbury-Dr-Knoxville-TN-37921/41648901_zpid/). Keep property-specific assets separate from the core application and add additional user-provided photos through the capture library.
+
+## Interactive walkthrough update
+
+The sample now has hinged doors and sliding windows. Select an opening and use its Open/Close button, or press E while the scene is focused. Closed and moving doors participate in collision checks; the front door opens onto a small bounded porch. Opening state is a session-only simulation, not a live security status.
+
+The stair flight now uses tread elevations and an upper landing. Ascending/descending changes eye height; sideways jumps onto higher stairs and walking off the landing are blocked. This is one sample stair flight, not a complete reconstructed second floor. Major furniture also blocks movement.
+
+Surface inspection includes findings for that surface, including open-state review. Geometry IDs were revised, so updated sample notes use a new local namespace; prior notes are retained in the earlier namespace rather than attached to the wrong surface.
+
+Six automated tests cover assessment rules, stair ascent/descent, side-entry/drop prevention, and height-aware obstacle collision. Imported GLB collision remains a separate outstanding feature.
