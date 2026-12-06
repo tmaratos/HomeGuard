@@ -1,0 +1,3 @@
+function vector(a,b){if(![...a,...b].every(Number.isFinite)||a.length!==3||b.length!==3)throw Error('Three finite coordinates required.');return b.map((v,i)=>v-a[i]);}
+export function distance(a,b){return Math.hypot(...vector(a,b));}
+export function measureTriangle(a,b,c){const u=vector(b,a),v=vector(b,c),lu=Math.hypot(...u),lv=Math.hypot(...v);if(!lu||!lv)throw Error('Choose distinct points for the angle.');const cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];return {ab:lu,bc:lv,ac:distance(a,c),angleAtB:Math.acos(Math.max(-1,Math.min(1,u.reduce((s,n,i)=>s+n*v[i],0)/(lu*lv))))*180/Math.PI,area:Math.hypot(...cross)/2};}
