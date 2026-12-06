@@ -1,0 +1,9 @@
+export function assess(surfaces) {
+  return surfaces.flatMap(s => {
+    const findings = [];
+    if (!s.material || s.material === 'Unknown') findings.push({surface:s.id,title:'Construction needs verification',detail:'Add construction records or an installer’s observations before evaluating this assembly.',confidence:'Information gap',severity:'review'});
+    if (s.kind === 'door' && s.lock === 'Unverified') findings.push({surface:s.id,title:'Entry hardware not documented',detail:'Record the lock, frame condition and installation details. Arrange an inspection if their condition is uncertain.',confidence:'User records',severity:'review'});
+    if (s.exitBlocked === true) findings.push({surface:s.id,title:'Reported obstruction at exit',detail:'Keep the exit clear and review household evacuation arrangements.',confidence:'User reported',severity:'priority'});
+    return findings;
+  });
+}
