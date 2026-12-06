@@ -1,5 +1,5 @@
 import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
-const allowedKey=key=>key==='surfaces-v2'||key==='surfaces'||key.startsWith('assembly-');
+const allowedKey=key=>key==='surfaces-v2'||key==='surfaces'||key.startsWith('assembly-')||key.startsWith('physical-');
 export async function encodeProject(entries){
  const files={},manifest={schemaVersion:2,records:[],captures:[],model:null};let bytes=0;
  const add=async(path,blob)=>{bytes+=blob.size;if(bytes>300*1024*1024)throw Error('This backup exceeds the 300 MB browser archive limit. Export smaller capture sets.');files[path]=new Uint8Array(await blob.arrayBuffer());};

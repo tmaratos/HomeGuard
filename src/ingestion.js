@@ -4,7 +4,7 @@ async function frame(element,width,height,time){
  const scale=Math.min(1,1024/Math.max(width,height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(element,0,0,canvas.width,canvas.height);
  const check=document.createElement('canvas');check.width=64;check.height=64;const checkCtx=check.getContext('2d',{willReadFrequently:true});checkCtx.drawImage(canvas,0,0,64,64);const metrics=imageQuality(checkCtx.getImageData(0,0,64,64).data,64,64);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85));if(!blob)throw Error('Frame encoding failed.');
- return {blob,time,width:canvas.width,height:canvas.height,meanLuminance:luminance,quality:luminance<25?'Low light — review':luminance>235?'Very bright — review':'Brightness check passed'};
+ return {blob,time,width:canvas.width,height:canvas.height,meanLuminance:metrics.meanLuminance,quality:metrics.warnings.length?metrics.warnings.join(' · ')+' — review':'Heuristic quality checks passed',metrics};
 }
 export async function prepareCapture(file,{maxFrames=120,intervalSeconds=1}={}){
  if(!Number.isInteger(maxFrames)||maxFrames<3||maxFrames>300||!Number.isFinite(intervalSeconds)||intervalSeconds<=0)throw Error('Invalid frame sampling settings.');

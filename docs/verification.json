@@ -9,8 +9,20 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 18,
+  "javascriptTests": 24,
   "pythonInputTests": 2,
-  "browserInteractionVerification": "Not performed for this iteration",
-  "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables"
+  "browserInteractionVerification": [
+    "31-image capture import",
+    "Image frame preparation",
+    "Scale uncertainty output",
+    "Layer mass-per-area bounds",
+    "Missing test-report applicability",
+    "Project backup export"
+  ],
+  "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
+  "demoPhotos": {
+    "downloaded": 31,
+    "temporaryDownloadsRemoved": true,
+    "connectedReconstruction": false
+  }
 }

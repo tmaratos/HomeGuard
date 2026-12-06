@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-18 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. The latest UI additions have not yet had a browser interaction pass. See [verification record](docs/verification.json).
+24 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -44,3 +44,7 @@ W/A/S/D or arrow keys move, dragging looks around, clicking selects surfaces, E 
 Capture files, construction notes and imported geometry remain in browser IndexedDB. Clearing site data removes them; use Backup project to retain a copy. The optional offline processor reads local images and writes local results. No home image is uploaded to GitHub or an external AI service by these features.
 
 The procedural sample layout is fictional and is not a measured reconstruction of the owner-selected demo property, [6409 Shrewsbury Dr, Knoxville, TN](https://www.zillow.com/homedetails/6409-Shrewsbury-Dr-Knoxville-TN-37921/41648901_zpid/). Listing photography is not bundled in this public repository. Interface fonts currently load from Google Fonts.
+
+## Physical evidence controls
+
+The Physical measurements & tests panel records measurement uncertainty, calculates documented layer mass per area and checks protective test-report applicability. See [scope and validation](docs/PHYSICAL-EVIDENCE.md). This is not a firing or penetration simulator.

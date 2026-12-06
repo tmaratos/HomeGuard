@@ -6,3 +6,4 @@ dist/
 __pycache__/
 reconstruction-output/
 capture-bundles/
+demo-source/
