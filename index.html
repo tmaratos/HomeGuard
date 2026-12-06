@@ -1,1 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HomeGuard · Walk your home</title></head><body><div id="app"></div><script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#04101b">
+  <title>HomeGuard · Walk your home</title>
+  <style>html,body{margin:0;background:#04101b;color:#d9edf5}#startup{max-width:520px;margin:15vh auto;padding:28px;font:16px/1.65 system-ui}#startup h1{color:#a4efff;font-size:24px}#startup a{color:#a4efff}</style>
+</head>
+<body>
+  <div id="app"><section id="startup" role="status"><h1>HOMEGUARD</h1><p id="startup-message">Loading your spatial workspace…</p><noscript>Enable JavaScript to open the interactive home.</noscript></section></div>
+  <script>
+    (() => {
+      function showStartupError() {
+        const message = document.getElementById('startup-message');
+        if (message) message.textContent = 'HomeGuard could not load its application files. Reload this page. If this continues, the GitHub Pages deployment needs to be checked.';
+      }
+      window.addEventListener('error', showStartupError, true);
+      setTimeout(showStartupError, 20000);
+    })();
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
