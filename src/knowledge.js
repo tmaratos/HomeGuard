@@ -1,4 +1,5 @@
-// Seed catalog. Historical prevalence requires additional region/year evidence.
+import {eraEvidence} from './history.js';
+// Catalog entries must not be promoted into home-specific facts without evidence.
 export const sources={
  nps:{title:'NPS Preservation Briefs',url:'https://www.nps.gov/orgs/1739/preservation-briefs.htm'},
  interiors:{title:'NPS Historic Interiors, Brief 18',url:'https://home.nps.gov/orgs/1739/upload/preservation-brief-18-interiors.pdf'},
@@ -21,7 +22,7 @@ export const materials=[
 ];
 export function historicalContext(year,region='Unspecified'){
  if(!Number.isInteger(year)||year<1000||year>2027)throw Error('Choose a year from 1000 through 2027.');
- return {year,decade:Math.floor(year/10)*10,region,status:year===2027?'Future period — no observed prevalence data':'Historical prevalence not yet researched for this region and year',materials:[],warning:'Date alone does not identify materials, thickness, renovations or protective performance.'};
+ return {year,decade:Math.floor(year/10)*10,region,status:year===2027?'Future period — no observed prevalence data':'Documented milestones available; regional prevalence is not established',materials:[],events:eraEvidence(year),warning:'Date alone does not identify materials, thickness, renovations or protective performance.'};
 }
 export function evaluateAssembly(layers){
  const errors=[];

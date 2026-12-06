@@ -2,3 +2,7 @@ node_modules/
 dist/
 .env*
 *.local
+.venv/
+__pycache__/
+reconstruction-output/
+capture-bundles/

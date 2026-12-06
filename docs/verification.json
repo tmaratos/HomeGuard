@@ -1,0 +1,16 @@
+{
+  "scope": "Development verification; not a real-home validation",
+  "syntheticReconstruction": {
+    "engine": "pycolmap 4.2.1, CPU",
+    "inputImages": 9,
+    "registeredImages": 9,
+    "points": 7219,
+    "pointCloudParsedByViewerLoader": true,
+    "realWorldScaleVerified": false,
+    "collisionMeshProduced": false
+  },
+  "javascriptTests": 18,
+  "pythonInputTests": 2,
+  "browserInteractionVerification": "Not performed for this iteration",
+  "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables"
+}
