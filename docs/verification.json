@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 27,
+  "javascriptTests": 29,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -23,7 +23,12 @@
     "Saved invert preference survives reload",
     "Mouse-wheel zoom visibly changes field of view",
     "Mobile 390x844 zoom panel with 44px touch targets",
-    "Mobile zoom buttons without console errors"
+    "Mobile zoom buttons without console errors",
+    "Direct sample floor picking",
+    "Floor, drawer and door-knob inventory search and inspection",
+    "Door knob parent-assembly navigation",
+    "Dimension source validation and persistence across reload",
+    "Imported GLB mesh record restoration with file-specific identity"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {

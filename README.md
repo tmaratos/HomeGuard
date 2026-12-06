@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-27 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+29 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -48,3 +48,7 @@ The procedural sample layout is fictional and is not a measured reconstruction o
 ## Physical evidence controls
 
 The Physical measurements & tests panel records measurement uncertainty, calculates documented layer mass per area and checks protective test-report applicability. See [scope and validation](docs/PHYSICAL-EVIDENCE.md). This is not a firing or penetration simulator.
+
+## Object-level inspection
+
+All 169 sample components, including floors, furniture, drawer fronts, door knobs and decorations, have editable object records. Use Browse all objects to find small parts. Recorded dimensions in millimetres require a measurement or drawing source; rendered model bounds and rotation remain separate. Door knobs link to their parent door. Imported GLB meshes receive file-specific records; unsegmented PLY clouds have one cloud record, not inferred individual objects. See [object inspection verification](docs/OBJECT-INSPECTION.md).
