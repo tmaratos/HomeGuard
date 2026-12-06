@@ -1,5 +1,5 @@
 export const DEMO_PROPERTY={
- id:'shrewsbury-v1',name:'6409 Shrewsbury Dr',
+ id:'shrewsbury-v2',name:'6409 Shrewsbury Dr',
  url:'https://www.zillow.com/homedetails/6409-Shrewsbury-Dr-Knoxville-TN-37921/41648901_zpid/',
  scope:'Photo-informed demo. Dimensions and room connections are approximate; no verified floor plan.',
  basement:-2.665
@@ -34,3 +34,5 @@ export function canWalkDemo(from,to,boxes=[]){
  if(!withinDemo(to.x,to.z,next)||Math.abs(next-feet)>.24)return false;
  return !boxes.some(b=>next+1.8>b.min.y&&next<b.max.y-.03&&to.x>b.min.x-.18&&to.x<b.max.x+.18&&to.z>b.min.z-.18&&to.z<b.max.z+.18);
 }
+
+export function nearestDemoRoom(position){const feet=position.y-1.65;return demoRooms.reduce((best,room)=>{const score=(position.x-room.position[0])**2+(position.z-room.position[2])**2+16*(feet-room.position[1])**2;return !best||score<best.score?{room,score}:best;},null)?.room;}

@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 36,
+  "javascriptTests": 34,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -34,11 +34,10 @@
     "Main-level to basement stair descent and ascent",
     "Rear deck room navigation",
     "French door open/close record state",
-    "Hologram to original listing-photo mode",
-    "W advances a photo viewpoint",
-    "Next room synchronizes room selection",
-    "Photo zoom output and return to corresponding hologram room",
-    "Mobile photo navigation without horizontal overflow"
+    "Solid 3D home continuous forward movement",
+    "Camera position retained across hologram/solid appearance switch",
+    "Solid-home basement stair descent and ascent",
+    "Four CORS photo-derived finish textures loaded without console errors"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {
@@ -47,5 +46,11 @@
     "connectedReconstruction": false,
     "defaultDemo": "Manually authored photo-informed Shrewsbury model; scale and room connections unverified"
   },
-  "mouseCaptureVerification": "In-app browser rejects pointer lock; drag fallback verified. Native mouse capture remains dependent on browser support."
+  "mouseCaptureVerification": "In-app browser rejects pointer lock; drag fallback verified. Native mouse capture remains dependent on browser support.",
+  "continuous3DHome": {
+    "slideshowRemoved": true,
+    "appearanceOnlySwitch": true,
+    "photoFinishTexturesLoaded": 4,
+    "realWorldDimensionsVerified": false
+  }
 }

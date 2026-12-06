@@ -29,16 +29,20 @@ Photos 1-3 and 27-31 provide exterior context. The original source listing is li
 
 ## Navigation and records
 
-A room selector offers arrivals for each photo group. The main level is joined to the basement by a 13-step authored staircase with elevation and collision checks. Room arrival tests check generated walls and fixed obstructions. Rear French-door glazing and hardware follow the hinged leaf. A separate SHR- object namespace preserves previous records without assigning them to new objects.
+A room selector offers arrivals for each photo group. The main level is joined to the basement by a 13-step authored staircase with elevation and collision checks. Room arrival tests check generated walls and fixed obstructions. Rear French-door glazing and hardware follow the hinged leaf. A separate SHR2- object namespace preserves previous records without assigning them to new objects.
 
 Load Zillow home demo restores the default scene without deleting a saved imported model. Explicitly importing a model selects custom mode; the last model can still be retained in project backups. The two previous levels at the same horizontal coordinates remain distinct during walking. The unverified plan is unsuitable for real-world wayfinding or safety decisions.
 
 ## Verification
 
-36 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
+34 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
 
-## Original-photo walking and gap transitions
+## Continuous 3D construction
 
-Photo walkthrough is a linked gallery across the documented room groups, with original-image captions, previous/next viewpoints, keyboard navigation, room jumps and mobile swipes. The room order is a demonstration route, not evidence of real adjacency. The underlying authored hologram bridges room changes and photo loading, labeled INFERRED 3D TRANSITION. Original images are labeled ORIGINAL LISTING PHOTO. A failed image leaves the inferred view visible and provides Retry.
+The linked-photo slideshow has been removed. Walk the 3D home changes the same scene to solid MeshStandardMaterial surfaces with lighting and shadows, photo-derived floor/wall/tile/deck finish samples, and transparent glazing. Hologram view restores wire/scan rendering without resetting position, orientation or field of view. Walking, collision checks, door interactions and stair elevation remain active in both appearances.
 
-Photo viewing pauses hologram movement. Navigating to another room updates the model's arrival, and Back to hologram resumes there. Photo zoom and pan affect only the image. No new photorealistic views are generated to fill unseen areas; this does not recover a continuous 360-degree tour from sparse photos.
+The model now includes a main-level ceiling, closed window bays around the bedroom openings, solid east-side wall, raised door panels, spherical knobs and movable French-door framing. Visual finish assignments are appearance choices only and never establish measured construction materials. No structural or protective capacity is inferred.
+
+Browser checks verified continuous W movement using a changing minimap coordinate, unchanged coordinates across appearance switching, textured basement stair descent and ascent, four loaded finish textures and no console errors. The layout, dimensions, room adjacency and hidden assembly details remain unverified.
+
+The revised solid geometry uses SHR2- identifiers; previous demo records remain stored without being assigned to different components.

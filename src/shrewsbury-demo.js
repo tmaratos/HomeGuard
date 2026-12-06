@@ -12,7 +12,7 @@ export function buildShrewsburyDemo({solid,opening,curved,model}){
  const wall=(name,x,y,z,w,h,d)=>part(name,x,y,z,w,h,d,'wall',true);
  const door=(name,x,y,z,width=.85,height=2.05)=>{
   const mesh=part(name,x,y+height/2,z,width,height,.055,'door');opening(mesh,'door');
-  const knob=part(name+' knob',x+width*.34,y+.96,z+.075,.065,.065,.065,'hardware');knob.userData.surface.parentId=mesh.userData.surface.id;mesh.attach(knob);return mesh;
+  const knob=curved(new T.SphereGeometry(.035,12,8),x+width*.34,y+.96,z+.075,name+' knob');Object.assign(knob.userData.surface,{parentId:mesh.userData.surface.id,room:active.id,sourcePhotos:[...active.photos]});mesh.attach(knob);if(!name.includes('French'))for(const py of [.48,1.4])for(const px of [-width*.22,width*.22]){const panel=part(name+' raised panel',x+px,y+py,z+.033,width*.36,.62,.012);mesh.attach(panel);}return mesh;
  };
  const window=(name,x,y,z,w=1.1,h=1.15)=>{const mesh=part(name,x,y,z,w,h,.045,'window');opening(mesh,'window');part(name+' frame',x,y-h/2,z,w+.1,.055,.13);part(name+' sash',x,y,z,w,.035,.06);return mesh;};
  const fan=(x,y,z)=>{part('Ceiling fan motor',x,y,z,.2,.15,.2);for(const angle of [0,Math.PI/3,2*Math.PI/3]){const blade=part('Ceiling fan blade',x,y+.03,z,1.1,.025,.12);blade.rotation.y=angle;}part('Fan light',x,y-.12,z,.19,.1,.19);};
@@ -44,12 +44,16 @@ export function buildShrewsburyDemo({solid,opening,curved,model}){
   wall('Side wall header',x,2.35,0,.12,.4,9);
   for(const z of [-4.35,-1.5,1.5,4.35])wall('Side window pier',x,1.5,z,.12,1.4,.3);
  }
+
+ // Close window bays around the openings; the previous scan view hid these gaps.
+ for(const z of [-3,0,3]){for(const offset of [-.975,.975])wall('Bedroom side-wall window infill',-6,1.475,z+offset,.12,1.35,.8);wall('Bedroom window lower trim band',-6,.86,z,.12,.12,1.15);wall('Bedroom window upper trim band',-6,2.125,z,.12,.1,1.15);}
+ wall('East side-wall middle band',6,1.475,0,.12,1.35,9);
  room('kitchen');
  wall('Rear wall west',-2.05,H/2,-4.5,7.9,H,.12);
  wall('Rear door west pier',2.475,H/2,-4.5,1.15,H,.12);wall('French door rear pier',5.5,H/2,-4.5,1,H,.12);
  wall('Rear French door lintel',4,2.34,-4.5,2,.42,.12);
  const frenchLeft=door('Rear French door left',3.5,0,-4.47,.9,2.1),frenchRight=door('Rear French door right',4.5,0,-4.47,.9,2.1);
- for(const [x,leaf] of [[3.5,frenchLeft],[4.5,frenchRight]]){for(const dx of [-.27,0,.27])leaf.attach(part('French door glazing muntin',x+dx,1.3,-4.5,.018,1.35,.02));for(const y of [.65,1,1.35,1.7])leaf.attach(part('French door glazing crossbar',x,y,-4.5,.8,.018,.02));}
+ for(const [x,leaf] of [[3.5,frenchLeft],[4.5,frenchRight]]){leaf.attach(part('French door lower panel',x,.22,-4.43,.85,.44,.05));for(const dx of [-.43,.43])leaf.attach(part('French door stile',x+dx,1.05,-4.43,.045,2.1,.05));for(const dx of [-.27,0,.27])leaf.attach(part('French door glazing muntin',x+dx,1.3,-4.5,.018,1.35,.02));for(const y of [.65,1,1.35,1.7])leaf.attach(part('French door glazing crossbar',x,y,-4.5,.8,.018,.02));}
  // Photo 5: sink peninsula, range/hood wall, fridge and dining French doors.
  part('Sink peninsula cabinet',3.8,.44,-.1,2.8,.88,.68,'furniture',true);
  part('Peninsula counter',3.8,.92,-.1,2.95,.065,.82);
@@ -91,8 +95,8 @@ export function buildShrewsburyDemo({solid,opening,curved,model}){
   wall('Bedroom door header',-.3,2.3,z,.1,.5,.9);
   sideWallDoor(active.name+' door',-.3,z,1);
   const win=window(active.name+' window',-5.94,1.5,z,1.15,1.1);win.parent.rotation.y=Math.PI/2;
-  part('Bedroom closet left panel',-3.8,1.05,z-1.38,1,2.1,.055);
-  part('Bedroom closet right panel',-2.8,1.05,z-1.38,1,2.1,.055);
+  part('Bedroom closet left panel',-3.8,1.05,z-1.38,1,2.1,.055,'furniture',true);
+  part('Bedroom closet right panel',-2.8,1.05,z-1.38,1,2.1,.055,'furniture',true);
   part('Closet knob',-3.3,.95,z-1.32,.05,.05,.05,'hardware');
   fan(-3,2.35,z);
  }
@@ -135,9 +139,10 @@ export function buildShrewsburyDemo({solid,opening,curved,model}){
  for(const x of [2,6]){wall('Deck end rail',x,.98,-5.45,.08,.08,1.9);part('Deck support post',x,-1.3,-6.35,.15,2.6,.15,'framing');}
  // Roof is a visual envelope only and is hidden in interior view modes.
  room('living');
+ const ceiling=part('Main-level ceiling',0,2.62,0,12,.08,9,'ceiling');
  const roof=[];
  for(const z of [-2.35,2.35]){const panel=part('Gable roof plane',0,3.23,z,12.5,.06,5,'roof');panel.rotation.x=z<0?-.32:.32;roof.push(panel);}
  // Labels are visualization overlays, not duplicate physical objects.
  for(const r of demoRooms){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=64;const ctx=canvas.getContext('2d');ctx.fillStyle='#061925dd';ctx.fillRect(0,0,512,64);ctx.fillStyle='#a9edf7';ctx.font='26px sans-serif';ctx.textAlign='center';ctx.fillText(r.name,256,42);const sprite=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),transparent:true,depthTest:false}));sprite.position.set(r.position[0],r.position[1]+2.2,r.position[2]);sprite.scale.set(2.3,.29,1);model.add(sprite);}
- return {roof};
+ return {roof,ceiling};
 }

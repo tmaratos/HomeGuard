@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-36 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+34 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -55,8 +55,10 @@ The Physical measurements & tests panel records measurement uncertainty, calcula
 
 All modeled demo components, including floors, cabinetry, drawer fronts and door knobs, have editable object records. Use Browse all objects to find small parts. Recorded dimensions in millimetres require a measurement or drawing source; rendered model bounds and rotation remain separate. Door knobs link to their parent door. Imported GLB meshes receive file-specific records; unsegmented PLY clouds have one cloud record, not inferred individual objects. See [object inspection verification](docs/OBJECT-INSPECTION.md).
 
-## Photo walkthrough
+## Continuous 3D home view
 
-Choose Photo walkthrough in the room panel to transition from the hologram into original listing views. Forward/back buttons, W/S or arrow keys navigate the linked viewpoints. Next room follows the authored gallery order; it does not certify a physical passage between rooms. The room selector jumps to any documented photo group. Back to hologram retains the corresponding room; a same-room toggle retains its photo viewpoint. Scroll or + / - zooms the photo; drag pans a zoomed image and horizontal swipes change viewpoints at normal zoom.
+Walk the 3D home switches the existing 3D scene to solid, lit surfaces with photo-derived finish textures. It uses continuous W/A/S/D movement, mouse look or drag, stairs and opening interactions. Hologram view switches appearance at the same camera position and orientation; it does not change to a slideshow or require viewpoint clicks.
 
-An inferred hologram bridges room changes and photo loading. The caption explicitly distinguishes inferred 3D transitions from original listing photos. Failed images leave that model visible with Retry. No generated photorealistic views, 360-degree imagery or validated unseen details are claimed. Original CDN availability and image resolution still apply.
+The authored mesh now includes a main-level ceiling, closed side-wall window bays, paneled doors, spherical knobs, transparent French-door glazing, floor surfaces and basement geometry. The listed house remains a photo-informed approximation: hidden construction, real dimensions and room adjacency are unverified. Photo references opens the original gallery images separately.
+
+Four small finish samples are drawn from original listing images at runtime using the source CDN's CORS permission. These visual samples and neutral appearance fallbacks never populate measured material or protective-performance fields. The 3D scene is not a photogrammetrically validated reconstruction.
