@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 24,
+  "javascriptTests": 27,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -17,12 +17,19 @@
     "Scale uncertainty output",
     "Layer mass-per-area bounds",
     "Missing test-report applicability",
-    "Project backup export"
+    "Project backup export",
+    "Measurement selection and explicit clear",
+    "Escape clears measurements",
+    "Saved invert preference survives reload",
+    "Mouse-wheel zoom visibly changes field of view",
+    "Mobile 390x844 zoom panel with 44px touch targets",
+    "Mobile zoom buttons without console errors"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {
     "downloaded": 31,
     "temporaryDownloadsRemoved": true,
     "connectedReconstruction": false
-  }
+  },
+  "mouseCaptureVerification": "In-app browser rejects pointer lock; drag fallback verified. Native mouse capture remains dependent on browser support."
 }

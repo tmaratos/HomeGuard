@@ -33,11 +33,11 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-24 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+27 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
-W/A/S/D or arrow keys move, dragging looks around, clicking selects surfaces, E toggles a selected opening, and Measure takes three surface picks. On smaller screens use the movement buttons. Imported geometry also supports Q/Z vertical navigation.
+W/A/S/D or arrow keys move relative to the camera. Start mouse look captures the mouse for game-style navigation; Esc releases it. Dragging also looks around when capture is unavailable. Controls saves horizontal/vertical inversion and sensitivity on this device. Clicking selects surfaces, E toggles a selected opening, and Measure takes three surface picks. Clear measurements, Esc in Measure, leaving Measure or Reset view removes the measurement markers. Scroll up/down to zoom in/out; the + / - panel also works on touch screens. On smaller screens use the movement buttons. Imported geometry also supports Q/Z vertical navigation.
 
 ## Data and demo separation
 
