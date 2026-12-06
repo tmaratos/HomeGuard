@@ -9,12 +9,12 @@ export function objectKind(name,kind='furniture') {
 }
 
 // Keep existing opening/wall IDs stable as other objects become inspectable.
-export function createObjectRegistry() {
+export function createObjectRegistry({namespace=''}={}) {
  let assembly=0,object=0;
  const records=[];
  return {records,add(name,kind='furniture',dimensions=null,options={}) {
   const legacy=['wall','door','window'].includes(kind);
-  const id=(legacy?'S-':'O-')+String(legacy?++assembly:++object).padStart(3,'0');
+  const id=namespace+(legacy?'S-':'O-')+String(legacy?++assembly:++object).padStart(3,'0');
   const record={id,name,kind:objectKind(name,kind),material:'Unknown',notes:'',geometrySource:'Illustrative sample geometry',modelDimensions:dimensions,parentId:options.parentId||null,...(kind==='door'?{lock:'Unverified'}:{})};
   records.push(record);return record;
  }};

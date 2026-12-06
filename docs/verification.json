@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 29,
+  "javascriptTests": 33,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -28,13 +28,19 @@
     "Floor, drawer and door-knob inventory search and inspection",
     "Door knob parent-assembly navigation",
     "Dimension source validation and persistence across reload",
-    "Imported GLB mesh record restoration with file-specific identity"
+    "Imported GLB mesh record restoration with file-specific identity",
+    "Shrewsbury demo default view",
+    "Kitchen photo-reference gallery loads original listing images",
+    "Main-level to basement stair descent and ascent",
+    "Rear deck room navigation",
+    "French door open/close record state"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {
     "downloaded": 31,
     "temporaryDownloadsRemoved": true,
-    "connectedReconstruction": false
+    "connectedReconstruction": false,
+    "defaultDemo": "Manually authored photo-informed Shrewsbury model; scale and room connections unverified"
   },
   "mouseCaptureVerification": "In-app browser rejects pointer lock; drag fallback verified. Native mouse capture remains dependent on browser support."
 }

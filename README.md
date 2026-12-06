@@ -10,7 +10,7 @@ Development: `npm ci`, `npm run dev`. Production bundle: `npm run build`. JavaSc
 
 ## Implemented
 
-- First-person sample home with cyan mesh/scan styling, furniture, architectural trim, stairs and a landing.
+- First-person photo-informed Shrewsbury demo with an unfurnished living area, kitchen peninsula, French doors, bedroom groups, bathrooms, basement stairs, finished basement, deck and exterior garage volume. Room connections and dimensions are approximate.
 - Walking and collision checks in the sample, ascending/descending stair elevation, hinged doors and sliding windows. Click an opening and use Open/Close, or press E while the scene is focused.
 - Surface records with user-reported hardware, frame and exit conditions; findings explain their basis and unknowns.
 - Image/video storage and actual video-frame extraction (up to 120 frames by default), brightness and edge-information heuristics. These heuristics do not establish reconstruction success.
@@ -25,7 +25,7 @@ Development: `npm ci`, `npm run dev`. Production bundle: `npm run build`. JavaSc
 
 The web app does not automatically turn uploaded photos into a complete architectural mesh. The current reconstruction path requires a separate offline processing job and manual PLY import. Its output is sparse geometry, without room segmentation, verified gravity/scale, opening identification or a collision mesh. Imported point clouds support free navigation; they do not inherit the sample home's physics.
 
-Blueprint files are stored as evidence; automatic plan interpretation and model alignment remain unfinished. Scale/orientation adjustments are session-only. The upper landing in the sample is not a completed second floor.
+Blueprint files are stored as evidence; automatic plan interpretation and model alignment remain unfinished. Scale/orientation adjustments are session-only. The demo has a main level and basement joined by authored stairs; their dimensions and relative room layout are unverified.
 
 The material catalog is not a complete national/regional prevalence database covering every year through 2027. Dated milestones are linked to their sources and do not imply a regional market share. No observed 2027 data is claimed. Renovations and as-built differences must be documented separately.
 
@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-29 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+33 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -43,7 +43,9 @@ W/A/S/D or arrow keys move relative to the camera. Start mouse look captures the
 
 Capture files, construction notes and imported geometry remain in browser IndexedDB. Clearing site data removes them; use Backup project to retain a copy. The optional offline processor reads local images and writes local results. No home image is uploaded to GitHub or an external AI service by these features.
 
-The procedural sample layout is fictional and is not a measured reconstruction of the owner-selected demo property, [6409 Shrewsbury Dr, Knoxville, TN](https://www.zillow.com/homedetails/6409-Shrewsbury-Dr-Knoxville-TN-37921/41648901_zpid/). Listing photography is not bundled in this public repository. Interface fonts currently load from Google Fonts.
+The default demo is an authored, photo-informed approximation of [6409 Shrewsbury Dr, Knoxville, TN](https://www.zillow.com/homedetails/6409-Shrewsbury-Dr-Knoxville-TN-37921/41648901_zpid/). The sparse reconstruction attempt did not recover connected geometry. Visible features are modeled manually and linked to gallery photos; floor-plan connections, positions and scale are not verified. The garage interior is not documented. The previous fictional furnished scene has been replaced. See [demo scope and source mapping](docs/SHREWSBURY-DEMO.md).
+
+Listing photographs are referenced through the original public image URLs with attribution, not bundled in the repository. Those remote images may depend on the source CDN. Source captures remain local. Fonts load from Google Fonts.
 
 ## Physical evidence controls
 
@@ -51,4 +53,4 @@ The Physical measurements & tests panel records measurement uncertainty, calcula
 
 ## Object-level inspection
 
-All 169 sample components, including floors, furniture, drawer fronts, door knobs and decorations, have editable object records. Use Browse all objects to find small parts. Recorded dimensions in millimetres require a measurement or drawing source; rendered model bounds and rotation remain separate. Door knobs link to their parent door. Imported GLB meshes receive file-specific records; unsegmented PLY clouds have one cloud record, not inferred individual objects. See [object inspection verification](docs/OBJECT-INSPECTION.md).
+All modeled demo components, including floors, cabinetry, drawer fronts and door knobs, have editable object records. Use Browse all objects to find small parts. Recorded dimensions in millimetres require a measurement or drawing source; rendered model bounds and rotation remain separate. Door knobs link to their parent door. Imported GLB meshes receive file-specific records; unsegmented PLY clouds have one cloud record, not inferred individual objects. See [object inspection verification](docs/OBJECT-INSPECTION.md).
