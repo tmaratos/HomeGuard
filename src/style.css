@@ -12,3 +12,5 @@
 #appearance-status{position:absolute;bottom:78px;left:185px;max-width:calc(100% - 210px);font-size:10px;padding:8px 12px;color:#d8e9ed;background:#071521d9;border:1px solid #385c6b;border-radius:7px;pointer-events:none}@media(max-width:720px){#appearance-status{left:110px;bottom:68px;max-width:calc(100% - 125px);font-size:9px;padding:6px}.room-navigation #photo-walk-toggle{min-height:44px}}
 
 .scan-label b{font-weight:inherit}@media(max-width:720px){#appearance-status{display:none}}
+
+.room-navigation #photo-overlay{margin-bottom:6px}#photo-overlay[aria-pressed=true]{border-color:#76b7c6;background:#173c4a}@media(max-width:720px){.room-navigation #room-photos{display:none}.room-navigation #photo-overlay{min-height:40px}}

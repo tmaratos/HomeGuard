@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 34,
+  "javascriptTests": 35,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -37,7 +37,11 @@
     "Solid 3D home continuous forward movement",
     "Camera position retained across hologram/solid appearance switch",
     "Solid-home basement stair descent and ascent",
-    "Four CORS photo-derived finish textures loaded without console errors"
+    "Four CORS photo-derived finish textures loaded without console errors",
+    "Twelve reference photo projections loaded",
+    "Projection shader compilation without console errors",
+    "Continuous movement with projected imagery",
+    "Photo overlay comparison toggle"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {
@@ -52,5 +56,15 @@
     "appearanceOnlySwitch": true,
     "photoFinishTexturesLoaded": 4,
     "realWorldDimensionsVerified": false
+  },
+  "photoProjection": {
+    "sourceViews": 12,
+    "cameraPoses": "Authored estimates; uncalibrated",
+    "gapFill": "Underlying inferred 3D finishes",
+    "knownLimitations": [
+      "Photo/geometry misalignment",
+      "Warping and seams during motion",
+      "Unseen details not recovered"
+    ]
   }
 }

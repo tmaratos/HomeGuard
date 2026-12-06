@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-34 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+35 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -62,3 +62,9 @@ Walk the 3D home switches the existing 3D scene to solid, lit surfaces with phot
 The authored mesh now includes a main-level ceiling, closed side-wall window bays, paneled doors, spherical knobs, transparent French-door glazing, floor surfaces and basement geometry. The listed house remains a photo-informed approximation: hidden construction, real dimensions and room adjacency are unverified. Photo references opens the original gallery images separately.
 
 Four small finish samples are drawn from original listing images at runtime using the source CDN's CORS permission. These visual samples and neutral appearance fallbacks never populate measured material or protective-performance fields. The 3D scene is not a photogrammetrically validated reconstruction.
+
+## Photo projection prototype
+
+The 3D home now supports an optional Photo overlay. Twelve original listing views are projected from authored camera estimates onto the scene. Source-view depth snapshots limit projection through opaque geometry; viewport-edge blending and room transitions combine photo coverage with inferred surface finishes. Coverage is reduced away from each estimated reference viewpoint to limit stretching. Uncovered pixels retain the underlying rendered model rather than becoming blank. Environment reflections improve the neutral material fallback.
+
+This is an experimental visual approximation. Camera poses and geometry are uncalibrated, so warping, seams and mismatches remain visible during movement. It is not validated photogrammetry or recovery of unseen details. A continuous overlapping capture or usable scan is needed for an accurate lifelike free-view reconstruction. Projection never updates measured construction or protective-performance records.
