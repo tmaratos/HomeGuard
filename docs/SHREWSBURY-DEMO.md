@@ -35,4 +35,10 @@ Load Zillow home demo restores the default scene without deleting a saved import
 
 ## Verification
 
-33 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
+36 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
+
+## Original-photo walking and gap transitions
+
+Photo walkthrough is a linked gallery across the documented room groups, with original-image captions, previous/next viewpoints, keyboard navigation, room jumps and mobile swipes. The room order is a demonstration route, not evidence of real adjacency. The underlying authored hologram bridges room changes and photo loading, labeled INFERRED 3D TRANSITION. Original images are labeled ORIGINAL LISTING PHOTO. A failed image leaves the inferred view visible and provides Retry.
+
+Photo viewing pauses hologram movement. Navigating to another room updates the model's arrival, and Back to hologram resumes there. Photo zoom and pan affect only the image. No new photorealistic views are generated to fill unseen areas; this does not recover a continuous 360-degree tour from sparse photos.

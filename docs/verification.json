@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 33,
+  "javascriptTests": 36,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -33,7 +33,12 @@
     "Kitchen photo-reference gallery loads original listing images",
     "Main-level to basement stair descent and ascent",
     "Rear deck room navigation",
-    "French door open/close record state"
+    "French door open/close record state",
+    "Hologram to original listing-photo mode",
+    "W advances a photo viewpoint",
+    "Next room synchronizes room selection",
+    "Photo zoom output and return to corresponding hologram room",
+    "Mobile photo navigation without horizontal overflow"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {
