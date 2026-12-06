@@ -2,7 +2,15 @@
 
 HomeGuard is being built as a first-person home assessment workspace: upload home photos/video, reconstruct a spatial model, walk through it on a device, inspect surfaces, and review explainable findings.
 
-## Run locally
+## GitHub Pages hosting
+
+The web application is intended to run on GitHub Pages, with no self-hosted web server. `.github/workflows/pages.yml` tests, builds and deploys on each push to `main`.
+
+Enable **Settings → Pages → Source → GitHub Actions** in the repository once. The expected project URL is `https://tmaratos.github.io/HomeGuard/`; it is live only after a successful Pages deployment. Vite uses relative asset paths so the repository subdirectory works correctly.
+
+The capture library and notes stay in the visitor's browser; GitHub Pages does not receive those files. Server-side reconstruction is not supplied by Pages and remains an outstanding feature.
+
+## Run locally for development
 
 Requires Node 20.19+ or 22.12+.
 
