@@ -3,6 +3,14 @@ import demoPhotos from './demo-photos.json' with {type:'json'};
 
 export function finishFor(record){
  const n=record.name.toLowerCase();
+ if(record.kind==='landscape')return 'grass';
+ if(record.kind==='road')return 'asphalt';
+ if(record.kind==='pavement')return 'concrete';
+ if(record.kind==='foliage')return 'foliage';
+ if(record.kind==='tree'||record.kind==='fence')return 'timber';
+ if(/black exterior shutter/.test(n))return 'shutter';
+ if(/front window appearance/.test(n))return 'dark-glass';
+ if(/timber fence/.test(n))return 'timber';
  if(/knob|pull|faucet|shower control/.test(n))return 'brass';
  if(/refrigerator|range hood|flue|cooktop|range$/.test(n))return 'metal';
  if(/mirror/.test(n))return 'mirror';
@@ -20,8 +28,10 @@ export function finishFor(record){
 export function createHomeMaterials(onStatus=()=>{}){
  const material=(color,roughness=.8,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
  const finishes={wood:material('#bc9a6e'),deck:material('#ae8657'),plaster:material('#e5e3dd'),paint:material('#f3f1eb'),tile:material('#e6e8e5',.4),metal:material('#8c969d',.3,.75),brass:material('#b39753',.28,.7),mirror:material('#bfd1d5',.12,.85),roof:material('#5c5a55'),'ceiling-grid':material('#b8bcb9')};
+ Object.assign(finishes,{grass:material('#76835a'),asphalt:material('#424749'),concrete:material('#b9bab1'),foliage:material('#4e7139'),timber:material('#8d7655'),shutter:material('#272d2b'),'dark-glass':material('#304247',.24,.25)});
+ let seed=41648901;const data=new Uint8Array(128*128*4);for(let i=0;i<data.length;i+=4){seed=(seed*16807)%2147483647;const value=180+seed%60;data[i]=data[i+1]=data[i+2]=value;data[i+3]=255;}const roadTexture=new T.DataTexture(data,128,128);roadTexture.colorSpace=T.SRGBColorSpace;roadTexture.wrapS=roadTexture.wrapT=T.RepeatWrapping;roadTexture.needsUpdate=true;finishes.asphalt.map=roadTexture;finishes.asphalt.bumpMap=roadTexture;finishes.asphalt.bumpScale=.012;
  finishes.glass=new T.MeshStandardMaterial({color:'#bbd8df',transparent:true,opacity:.24,roughness:.12,metalness:.1,side:T.DoubleSide,depthWrite:false});
- const jobs=[['wood',5,[.04,.79,.25,.10]],['plaster',5,[.02,.15,.14,.22]],['tile',7,[.02,.16,.22,.5]],['deck',26,[.28,.68,.4,.22]]];
+ const jobs=[['wood',5,[.04,.79,.25,.10]],['plaster',5,[.02,.15,.14,.22]],['tile',7,[.02,.16,.22,.5]],['deck',26,[.28,.68,.4,.22]],['grass',1,[.60,.82,.18,.1]]];
  const ready=Promise.allSettled(jobs.map(async([finish,number,crop])=>{
   const image=new Image();image.crossOrigin='anonymous';image.src=demoPhotos[number].url;await image.decode();
   const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const ctx=canvas.getContext('2d');

@@ -14,8 +14,8 @@ test('basement staircase supports continuous descent and ascent without switchin
  assert.equal(from.y,1.65);
  assert.equal(canWalkDemo({x:.5,y:1.65,z:0},{x:1,z:0}),false);
 });
-test('same footprint supports two levels and restricts deck access to main level',()=>{
+test('same footprint keeps the basement yard below the upper deck',()=>{
  assert.equal(demoFloorHeight(-3,0,0),0);
  assert.equal(demoFloorHeight(-3,0,-2.665),-2.665);
- assert.equal(canWalkDemo({x:4,y:1.65-2.665,z:-4},{x:4,z:-5}),false);
+ assert.equal(canWalkDemo({x:4,y:1.65-2.665,z:-4},{x:4,z:-5}),true);
 });

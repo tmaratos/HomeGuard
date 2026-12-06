@@ -29,13 +29,13 @@ Photos 1-3 and 27-31 provide exterior context. The original source listing is li
 
 ## Navigation and records
 
-A room selector offers arrivals for each photo group. The main level is joined to the basement by a 13-step authored staircase with elevation and collision checks. Room arrival tests check generated walls and fixed obstructions. Rear French-door glazing and hardware follow the hinged leaf. A separate SHR2- object namespace preserves previous records without assigning them to new objects.
+A room selector offers arrivals for each photo group. The main level is joined to the basement by a 13-step authored staircase with elevation and collision checks. Room arrival tests check generated walls and fixed obstructions. Rear French-door glazing and hardware follow the hinged leaf. A separate SHR3- object namespace preserves previous records without assigning them to new objects.
 
 Load Zillow home demo restores the default scene without deleting a saved imported model. Explicitly importing a model selects custom mode; the last model can still be retained in project backups. The two previous levels at the same horizontal coordinates remain distinct during walking. The unverified plan is unsuitable for real-world wayfinding or safety decisions.
 
 ## Verification
 
-35 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
+38 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
 
 ## Continuous 3D construction
 
@@ -45,10 +45,10 @@ The model now includes a main-level ceiling, closed window bays around the bedro
 
 Browser checks verified continuous W movement using a changing minimap coordinate, unchanged coordinates across appearance switching, textured basement stair descent and ascent, four loaded finish textures and no console errors. The layout, dimensions, room adjacency and hidden assembly details remain unverified.
 
-The revised solid geometry uses SHR2- identifiers; previous demo records remain stored without being assigned to different components.
+The revised solid geometry uses SHR3- identifiers; previous demo records remain stored without being assigned to different components.
 
 ## Photo overlays and inferred pixel coverage
 
-The current prototype uses one original source view for each of the 12 demo room groups. Estimated reference cameras use the authored room arrival and yaw. These are not recovered poses. Each source camera records scene depth; the projection shader checks source-view visibility, blends at image borders and crossfades between room sources. Projection confidence falls away from a reference viewpoint to reduce stretched pixels. Neutral photo-derived finishes remain beneath every overlay, filling unsupported coverage continuously.
+The current prototype uses one original source view for each of the 15 photographically referenced groups. Estimated reference cameras use the authored room arrival and yaw. These are not recovered poses. Each source camera records scene depth; the projection shader checks source-view visibility, blends at image borders and crossfades between room sources. Projection confidence falls away from a reference viewpoint to reduce stretched pixels. Neutral photo-derived finishes remain beneath every overlay, filling unsupported coverage continuously.
 
-The on/off control compares this projection with the underlying inferred model. Environment reflections support metal/glass appearance. Shader rendering, all 12 loaded sources, continuous camera movement and the comparison control were checked in the browser without console errors. Initial and moving views still show alignment artifacts. This is not a fully lifelike or dimensionally validated reconstruction.
+The on/off control compares this projection with the underlying inferred model. Environment reflections support metal/glass appearance. Shader rendering, all 15 loaded sources, continuous camera movement and the comparison control were checked in the browser without console errors. Initial and moving views still show alignment artifacts. This is not a fully lifelike or dimensionally validated reconstruction.

@@ -1,7 +1,8 @@
+import {buildExterior} from './exterior-demo.js';
 import * as T from 'three';
 import {demoRooms,DEMO_PROPERTY} from './shrewsbury-layout.js';
 
-export function buildShrewsburyDemo({solid,opening,curved,model}){
+export function buildShrewsburyDemo({solid,opening,curved,model,colliders=[]}){
  let active=demoRooms[0];
  const part=(name,x,y,z,w,h,d,kind='furniture',collision=false)=>{
   const mesh=solid(name,x,y,z,w,h,d,kind,collision);
@@ -12,7 +13,7 @@ export function buildShrewsburyDemo({solid,opening,curved,model}){
  const wall=(name,x,y,z,w,h,d)=>part(name,x,y,z,w,h,d,'wall',true);
  const door=(name,x,y,z,width=.85,height=2.05)=>{
   const mesh=part(name,x,y+height/2,z,width,height,.055,'door');opening(mesh,'door');
-  const knob=curved(new T.SphereGeometry(.035,12,8),x+width*.34,y+.96,z+.075,name+' knob');Object.assign(knob.userData.surface,{parentId:mesh.userData.surface.id,room:active.id,sourcePhotos:[...active.photos]});mesh.attach(knob);if(!name.includes('French'))for(const py of [.48,1.4])for(const px of [-width*.22,width*.22]){const panel=part(name+' raised panel',x+px,y+py,z+.033,width*.36,.62,.012);mesh.attach(panel);}return mesh;
+  const knob=curved(new T.SphereGeometry(.035,12,8),x+width*.34,y+.96,z+.075,name+' knob');Object.assign(knob.userData.surface,{kind:'hardware',parentId:mesh.userData.surface.id,room:active.id,sourcePhotos:[...active.photos]});mesh.attach(knob);if(!name.includes('French'))for(const py of [.48,1.4])for(const px of [-width*.22,width*.22]){const panel=part(name+' raised panel',x+px,y+py,z+.033,width*.36,.62,.012);mesh.attach(panel);}return mesh;
  };
  const window=(name,x,y,z,w=1.1,h=1.15)=>{const mesh=part(name,x,y,z,w,h,.045,'window');opening(mesh,'window');part(name+' frame',x,y-h/2,z,w+.1,.055,.13);part(name+' sash',x,y,z,w,.035,.06);return mesh;};
  const fan=(x,y,z)=>{part('Ceiling fan motor',x,y,z,.2,.15,.2);for(const angle of [0,Math.PI/3,2*Math.PI/3]){const blade=part('Ceiling fan blade',x,y+.03,z,1.1,.025,.12);blade.rotation.y=angle;}part('Fan light',x,y-.12,z,.19,.1,.19);};
@@ -118,8 +119,8 @@ export function buildShrewsburyDemo({solid,opening,curved,model}){
  const smallMirror=curved(new T.CylinderGeometry(.32,.32,.025,32),-.6,1.55,3.9,'Washroom round mirror');smallMirror.rotation.x=Math.PI/2;smallMirror.userData.surface.sourcePhotos=[18];
  // Basement: empty finished volume, ceiling grid, support posts and paneled doors.
  room('basement');floor('Finished basement floor',0,0,12,9,B);
- for(const x of [-6,6])wall('Basement foundation side',x,B+1.2,0,.16,2.4,9);
- for(const z of [-4.5,4.5])wall('Basement foundation end',0,B+1.2,z,12,2.4,.16);
+ wall('Basement west foundation side',-6,B+1.2,0,.16,2.4,9);wall('Garage wall rear pier',6,B+1.2,-1.9125,.16,2.4,5.175);wall('Garage wall front pier',6,B+1.2,3.9125,.16,2.4,1.175);wall('Garage opening header',6,B+2.28,2,.16,.24,2.65);
+ wall('Basement front foundation',0,B+1.2,4.5,12,2.4,.16);wall('Rear basement west pier',-2.625,B+1.2,-4.5,6.75,2.4,.16);wall('Rear basement east pier',3.825,B+1.2,-4.5,4.35,2.4,.16);wall('Rear basement door header',1.2,B+2.28,-4.5,.9,.24,.16);const rearExit=door('Basement backyard door',1.2,B,-4.48,.85,2.1);rearExit.userData.surface.sourcePhotos=[29];
  for(const x of [-5,-3,-1,1,3,5])part('Basement ceiling grid',x,-.23,0,.025,.025,9);
  for(const z of [-4,-2,0,2,4])part('Basement ceiling cross rail',0,-.23,z,12,.025,.025);
  for(const z of [-2.8,1.8])wall('Basement support post',-2,B+1.15,z,.2,2.3,.2);
@@ -142,6 +143,7 @@ export function buildShrewsburyDemo({solid,opening,curved,model}){
  const ceiling=part('Main-level ceiling',0,2.62,0,12,.08,9,'ceiling');
  const roof=[];
  for(const z of [-2.35,2.35]){const panel=part('Gable roof plane',0,3.23,z,12.5,.06,5,'roof');panel.rotation.x=z<0?-.32:.32;roof.push(panel);}
+ buildExterior({solid,curved,opening,model,colliders});
  // Labels are visualization overlays, not duplicate physical objects.
  for(const r of demoRooms){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=64;const ctx=canvas.getContext('2d');ctx.fillStyle='#061925dd';ctx.fillRect(0,0,512,64);ctx.fillStyle='#a9edf7';ctx.font='26px sans-serif';ctx.textAlign='center';ctx.fillText(r.name,256,42);const sprite=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),transparent:true,depthTest:false}));sprite.position.set(r.position[0],r.position[1]+2.2,r.position[2]);sprite.scale.set(2.3,.29,1);model.add(sprite);}
  return {roof,ceiling};

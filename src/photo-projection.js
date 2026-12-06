@@ -8,17 +8,17 @@ export function createPhotoProjection({renderer,scene,model,ceiling,roof,onChang
  const fallback=new T.DataTexture(new Uint8Array([235,233,226,255]),1,1);fallback.needsUpdate=true;
  const uniforms={photoA:{value:fallback},photoB:{value:fallback},depthA:{value:fallback},depthB:{value:fallback},projectionA:{value:new T.Matrix4()},projectionB:{value:new T.Matrix4()},eyeA:{value:new T.Vector3()},eyeB:{value:new T.Vector3()},photoBlend:{value:1},photoEnabled:{value:0},photoConfidence:{value:1}};
  const depthMaterial=new T.MeshDepthMaterial();depthMaterial.colorWrite=false;
- function snapshot(camera){
+ function snapshot(camera,outdoor){
   const target=new T.WebGLRenderTarget(512,384,{minFilter:T.NearestFilter,magFilter:T.NearestFilter});target.depthTexture=new T.DepthTexture(512,384,T.UnsignedIntType);
   const previous=renderer.getRenderTarget(),override=scene.overrideMaterial,hidden=[],ceilingVisible=ceiling.visible,roofVisible=roof.map(m=>m.visible);
-  scene.traverse(o=>{if(o.isLine||o.isPoints||o.isSprite){hidden.push([o,o.visible]);o.visible=false;}});ceiling.visible=true;roof.forEach(m=>m.visible=false);
+  scene.traverse(o=>{if(o.isLine||o.isPoints||o.isSprite){hidden.push([o,o.visible]);o.visible=false;}});ceiling.visible=!outdoor;roof.forEach(m=>m.visible=!!outdoor);
   try{scene.overrideMaterial=depthMaterial;renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,camera);}
   finally{renderer.setRenderTarget(previous);scene.overrideMaterial=override;hidden.forEach(([o,visible])=>o.visible=visible);ceiling.visible=ceilingVisible;roof.forEach((m,i)=>m.visible=roofVisible[i]);}return target;
  }
- const ready=Promise.allSettled(demoRooms.map(async room=>{
+ const ready=Promise.allSettled(demoRooms.filter(room=>room.project!==false).map(async room=>{
   const texture=await new T.TextureLoader().loadAsync(photos[room.photos[0]].url);texture.colorSpace=T.SRGBColorSpace;texture.minFilter=T.LinearFilter;
   const camera=new T.PerspectiveCamera(66,4/3,.05,60);camera.rotation.order='YXZ';camera.position.set(room.position[0],room.position[1]+1.65,room.position[2]);camera.rotation.y=room.yaw;camera.updateMatrixWorld(true);
-  const target=snapshot(camera),projection=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+  const target=snapshot(camera,room.outdoor),projection=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
   samples.set(room.id,{id:room.id,texture,target,projection,eye:camera.position.clone()});return room.id;
  })).then(()=>samples.size);
  const fragment=`
