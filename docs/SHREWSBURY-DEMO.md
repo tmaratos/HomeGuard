@@ -35,7 +35,7 @@ Load Zillow home demo restores the default scene without deleting a saved import
 
 ## Verification
 
-37 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
+41 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
 
 ## Continuous 3D construction
 

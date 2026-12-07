@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 37,
+  "javascriptTests": 41,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -43,7 +43,10 @@
     "Backyard, deck and garage exterior context",
     "Aerial-only street labeling",
     "Single modeled scene without full-room projection: living movement/turning, wide-screen stairs, full descent/ascent, backyard movement/turning",
-    "Appearance switching retained minimap position; five surface finishes loaded; no console errors"
+    "Appearance switching retained minimap position; five surface finishes loaded; no console errors",
+    "Reported closet panel SHR3-O-119 has Open/Close controls",
+    "Upper cabinet opening; drawer handle button and E open/close",
+    "Bedroom window opening/closing and refrigerator handle actions in solid/hologram modes without console errors"
   ],
   "historicalDatabase": "Sourced product milestones; not complete regional prevalence tables",
   "demoPhotos": {
