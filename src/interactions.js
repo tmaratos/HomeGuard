@@ -16,5 +16,5 @@ export function updateMechanism(o,dt){
  o.pivot.updateMatrixWorld(true);
 }
 export function resolveMechanism(id,meshes,openings){
- const seen=new Set();while(id&&!seen.has(id)){seen.add(id);const mesh=meshes.find(m=>m.userData.surface.id===id);if(!mesh)return null;const direct=openings.find(o=>o.mesh===mesh);if(direct)return direct;const child=openings.find(o=>o.mesh.userData.surface.parentId===id);if(child&&!mesh.userData.surface.parentId)return child;id=mesh.userData.surface.interactionTargetId||mesh.userData.surface.parentId;}return null;
+ const seen=new Set();while(id&&!seen.has(id)){seen.add(id);const mesh=meshes.find(m=>m.userData.surface.id===id);if(!mesh)return null;const direct=openings.find(o=>o.mesh===mesh);if(direct&&!direct.disabled)return direct;const child=openings.find(o=>!o.disabled&&o.mesh.userData.surface.parentId===id);if(child&&!mesh.userData.surface.parentId)return child;id=mesh.userData.surface.interactionTargetId||mesh.userData.surface.parentId;}return null;
 }

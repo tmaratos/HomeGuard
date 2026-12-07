@@ -17,7 +17,8 @@ Visible features are represented; room connections, layout proportions, partitio
 | Bedroom A | 14, 15 |
 | Bedroom B | 16, 17 |
 | Bedroom C | 19, 20 |
-| Full bathroom | 7, 9 |
+| Full bathroom / hex-tile fixture reference | 7 |
+| Separate subway-tile bathroom reference; not separately placed | 9 |
 | Vanity / washroom | 18 |
 | Basement stair | 21, 22 |
 | Finished basement | 22, 23, 24 |
@@ -35,7 +36,7 @@ Load Zillow home demo restores the default scene without deleting a saved import
 
 ## Verification
 
-43 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
+47 JavaScript tests pass, including both staircase directions, level retention, room references, room arrivals and French-door detail attachment. Browser checks confirmed the default demo, original kitchen photos loading, basement descent/ascent, deck selection and French-door state changes. Real-house dimensions and room adjacency are not validated.
 
 ## Continuous 3D construction
 
@@ -52,3 +53,9 @@ The revised solid geometry uses SHR3- identifiers; previous demo records remain 
 Full-room projection and its toggle were removed because uncalibrated photo cameras and approximate geometry produced phantom stairs, walls and cabinets. Continuous walking now uses a single modeled scene with five photo-derived surface finishes; source photographs remain separate references. This is a clean modeled view, not an accurate photorealistic reconstruction.
 
 Browser checks covered living-area movement and turning, wide-screen stair views, full basement descent and ascent, backyard movement and turning, and hologram/solid switching with an unchanged minimap coordinate. Five surface textures loaded and no console errors were recorded. The layout, materials and dimensions remain unverified.
+
+## Fixture correction
+
+The full bathroom now follows photo 7's hex-tile shower, brass fittings, round mirror and wood-front vanity. The washbasin follows photo 18. Recessed bowls replace the flat slabs. Both wide wood fronts operate as drawers; original front-section records are retained. Mirror faces use static source-photo reflection pixels, not live reflections. Fixture dimensions, room boundaries and unseen details remain authored approximations.
+
+Overlapping bedroom hall parts were retired from the two fixture volumes; their saved records remain retained. The middle kitchen base/upper cabinet bay and attached parts were retired where they duplicated the range and hood. The kitchen counter now has a physical sink cutout. Retired objects are omitted from the active inventory and assessment.

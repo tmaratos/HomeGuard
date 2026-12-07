@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-43 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+47 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -81,6 +81,10 @@ All modeled demo doors, closet panels, cabinet doors, drawers, windows, refriger
 
 ## Photographed surface preview
 
-Open [the photo-mapped preview](https://tmaratos.github.io/HomeGuard/?render=photos) to compare real source pixels attached to individual 3D parts. The regular view is unchanged. Manually selected source quadrilaterals are perspective-rectified pixel by pixel, then used as face textures on moving appliance/cabinet/door fronts and architectural surfaces. There is no full-room photo blended over other objects.
+Open [the photo-mapped preview](https://tmaratos.github.io/HomeGuard/?render=photos) to compare real source pixels attached to individual 3D parts. The regular view uses the corrected fixture-specific mappings; broader photo mapping remains opt-in. Manually selected source quadrilaterals are perspective-rectified pixel by pixel, then used as face textures on moving appliance/cabinet/door fronts and architectural surfaces. There is no full-room photo blended over other objects.
 
 This is partial visual coverage on approximate authored geometry, not a completed photorealistic house reconstruction. Unseen faces retain fallback materials; repeated ground and finish patches and photographic foliage cards remain visible approximations. See [mapping scope](docs/PHOTO-SURFACES.md).
+
+## Corrected basins and range bay
+
+The bathroom and washbasin are rebuilt around listing photos 7 and 18: recessed ceramic bowls, brass taps, wood drawers, circular mirror rims and the hex-tile shower. The kitchen sink has an actual counter opening. Duplicate cabinetry in the range/hood bay has been retired; the range has circular cooking zones, a separate photographed control panel and an operable dark oven door. See [fixture correction verification](docs/FIXTURE-CORRECTION.md).

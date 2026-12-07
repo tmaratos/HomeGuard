@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 43,
+  "javascriptTests": 47,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -86,6 +86,23 @@
       "Kitchen source photographs attached to cabinet/appliance surfaces",
       "Continuous movement and photo-mapped refrigerator opening",
       "Exterior turning and preview entry point",
+      "No console errors"
+    ]
+  },
+  "fixtureCorrection": {
+    "bathroomSource": 7,
+    "washbasinSource": 18,
+    "basinBowlsRecessed": true,
+    "counterHasSinkAperture": true,
+    "retiredRangeBayCabinetry": true,
+    "clearMirrorSightlines": true,
+    "mirrorReflections": "Static source image; not live",
+    "dimensionsVerified": false,
+    "browserChecks": [
+      "Bathroom drawer open",
+      "Tap lever turn/reset",
+      "Open oven without duplicate cabinetry",
+      "Both room arrivals and close-ups",
       "No console errors"
     ]
   }

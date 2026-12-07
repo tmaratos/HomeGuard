@@ -41,13 +41,33 @@ export const surfaceSources={
  tile:{photo:13,quad:rect(.503,.478,.849,.593)},
  hood:{photo:13,quad:[[.228,.226],[.527,.258],[.527,.285],[.228,.257]]},
  flue:{photo:13,quad:[[.326,.002],[.378,.002],[.378,.202],[.326,.188]]},
- counter:{photo:4,quad:[[.778,.611],[.898,.62],[.978,.646],[.877,.651]]}
+ counter:{photo:4,quad:[[.778,.611],[.898,.62],[.978,.646],[.877,.651]]},
+ rangeControls:{photo:13,quad:[[.231,.711],[.548,.67],[.548,.753],[.231,.797]]},
+ bathWood:{photo:7,quad:[[.63,.895],[.87,.963],[.87,.998],[.63,.94]]},
+ washWood:{photo:18,quad:[[.28,.86],[.67,.94],[.67,.985],[.28,.905]]},
+ bathMirror:{photo:7,quad:rect(.69,.303,.845,.486)},
+ washMirror:{photo:18,quad:rect(.47,.035,.67,.355)},
+ bathHex:{photo:7,quad:[[.035,.26],[.26,.315],[.26,.805],[.035,.9]]},
+ washWall:{photo:18,quad:rect(.08,.29,.22,.69)},
+ bathWall:{photo:7,quad:[[.433,.213],[.605,.166],[.605,.676],[.433,.676]]}
+
 };
 export function photoSurfaceFor(record){
  const n=record.name.toLowerCase();
+ if(record.retiredReason)return null;
+ if(n==='bathroom round mirror')return {key:'bathMirror',face:4};
+ if(n==='washroom round mirror')return {key:'washMirror',face:4};
+ if(/vanity.*drawer front/.test(n))return {key:record.room==='washroom'?'washWood':'bathWood',face:4,half:n.includes('right section')?1:0};
+ if(n==='bathroom vanity'||n==='washroom floating vanity')return {key:record.room==='washroom'?'washWood':'bathWood',face:4,faces:[0,1,2,3,4,5]};
+ if(n==='shower tile wall')return {key:'bathHex',face:4};
+ if(n==='hex-tile shower side wall')return {key:'bathHex',face:0};
+ if(record.kind==='wall'&&record.room==='washroom')return {key:'washWall',face:4,faces:[0,1,4,5]};
+ if(record.kind==='wall'&&record.room==='bath')return {key:'bathWall',face:4,faces:[0,1,4,5]};
+
  if(record.kind==='foliage')return {key:'foliage',face:0,cutout:true};
  if(record.kind==='roof')return {key:'roof',face:2};
  if(record.kind==='landscape')return {key:'grass',face:2};
+ if(n==='range control panel')return {key:'rangeControls',face:1};
  if(n==='range hood')return {key:'hood',face:1};
  if(n==='range hood flue')return {key:'flue',face:1};
  if(n==='peninsula counter')return {key:'counter',face:2};
@@ -86,19 +106,19 @@ export function createPhotoSurfaces(meshes){
    for(let k=0;k<3;k++)pixels.data[offset+k]=(src[a+k]*(1-fx)+src[b+k]*fx)*(1-fy)+(src[c+k]*(1-fx)+src[d+k]*fx)*fy;pixels.data[offset+3]=255;
    if(key==='foliage'){const r=pixels.data[offset],g=pixels.data[offset+1],b=pixels.data[offset+2];const nx=(x/767-.5)*2,ny=(y/767-.5)*2;pixels.data[offset+3]=g>r*1.02&&g>b*1.08&&nx*nx+ny*ny<.77+.18*(g/255)+.07*Math.sin(Math.atan2(ny,nx)*29)?255:0;}
   }
-  out.putImageData(pixels,0,0);const texture=new T.CanvasTexture(output);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;if(['grass','floor','deck','brick','siding','roof'].includes(key))texture.wrapS=texture.wrapT=T.RepeatWrapping;if(key==='grass')texture.wrapS=texture.wrapT=T.MirroredRepeatWrapping;return texture;
+  out.putImageData(pixels,0,0);const texture=new T.CanvasTexture(output);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;if(['grass','floor','deck','brick','siding','roof','bathHex'].includes(key))texture.wrapS=texture.wrapT=T.RepeatWrapping;if(key==='grass')texture.wrapS=texture.wrapT=T.MirroredRepeatWrapping;return texture;
  })());return jobs.get(key);};
  const ready=Promise.allSettled(meshes.map(async mesh=>{
   const spec=photoSurfaceFor(mesh.userData.surface);if(!spec)return false;
   const texture=await textureFor(spec.key);
-  if(spec.cutout){mesh.geometry.computeBoundingBox();const size=mesh.geometry.boundingBox.getSize(new T.Vector3()),planes=[];for(const angle of [0,Math.PI/3,Math.PI*2/3]){const plane=new T.PlaneGeometry(size.x,size.y);plane.rotateY(angle);planes.push(plane);}mesh.userData.hologramGeometry=mesh.geometry;mesh.userData.photoGeometry=mergeGeometries(planes);planes.forEach(g=>g.dispose());mesh.userData.homeMaterial=new T.MeshBasicMaterial({map:texture,alphaTest:.35,side:T.DoubleSide});mesh.userData.surface.visualPhoto={number:surfaceSources[spec.key].photo,method:'Photographic foliage cutout on 3D canopy'};return true;}
+  if(spec.cutout){mesh.geometry.computeBoundingBox();const size=mesh.geometry.boundingBox.getSize(new T.Vector3()),planes=[];for(const angle of [0,Math.PI/3,Math.PI*2/3]){const plane=new T.PlaneGeometry(size.x,size.y);plane.rotateY(angle);planes.push(plane);}mesh.userData.hologramGeometry=mesh.geometry;mesh.userData.photoGeometry=mergeGeometries(planes);planes.forEach(g=>g.dispose());mesh.userData.homeMaterial=new T.MeshBasicMaterial({toneMapped:false,map:texture,alphaTest:.35,side:T.DoubleSide});mesh.userData.surface.visualPhoto={number:surfaceSources[spec.key].photo,method:'Photographic foliage cutout on 3D canopy'};return true;}
   const g=mesh.geometry;g.computeBoundingBox();const box=g.boundingBox,size=box.getSize(new T.Vector3()),p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv');if(!uv||!n)return false;
   const faceAt=i=>{const x=n.getX(i),y=n.getY(i),z=n.getZ(i);return Math.abs(x)>=Math.abs(y)&&Math.abs(x)>=Math.abs(z)?(x>0?0:1):Math.abs(y)>=Math.abs(z)?(y>0?2:3):(z>0?4:5);};
   mesh.updateWorldMatrix(true,false);const world=new T.Vector3();
-  for(let i=0;i<p.count;i++)if(faceAt(i)===spec.face){if(['grass','floor','deck','brick','siding','roof'].includes(spec.key)){world.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);const unit=spec.key==='grass'?1.2:spec.key==='deck'?2:spec.key==='brick'?.8:spec.key==='siding'?1.2:spec.key==='roof'?1:2.5;uv.setXY(i,world.x/unit,['brick','siding'].includes(spec.key)?world.y/unit:world.z/unit);continue;}const x=(p.getX(i)-box.min.x)/Math.max(size.x,.001),y=(p.getY(i)-box.min.y)/Math.max(size.y,.001),z=(p.getZ(i)-box.min.z)/Math.max(size.z,.001);uv.setXY(i,spec.face===1?z:spec.face===0?1-z:spec.face===5?1-x:x,spec.face===2?1-z:y);}
+  for(let i=0;i<p.count;i++)if((spec.faces||[spec.face]).includes(faceAt(i))){const face=faceAt(i);if(['grass','floor','deck','brick','siding','roof','bathHex'].includes(spec.key)){world.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);const unit=spec.key==='grass'?1.2:spec.key==='deck'?2:spec.key==='brick'?.8:spec.key==='siding'?1.2:spec.key==='roof'?1:2.5;const horizontal=face===0||face===1?world.z:world.x;uv.setXY(i,spec.key==='bathHex'?horizontal/.55:world.x/unit,spec.key==='bathHex'?world.y/1.4:['brick','siding'].includes(spec.key)?world.y/unit:world.z/unit);continue;}const x=(p.getX(i)-box.min.x)/Math.max(size.x,.001),y=(p.getY(i)-box.min.y)/Math.max(size.y,.001),z=(p.getZ(i)-box.min.z)/Math.max(size.z,.001);let u=face===1?z:face===0?1-z:face===5?1-x:x;if(spec.half!==undefined)u=(u+spec.half)/2;uv.setXY(i,u,face===2?1-z:y);}
   uv.needsUpdate=true;g.clearGroups();const count=g.index?.count||p.count;let start=0,material=-1;for(let i=0;i<count;i+=3){const face=faceAt(g.index?g.index.getX(i):i);if(face!==material){if(i>start)g.addGroup(start,i-start,material);start=i;material=face;}}if(count>start)g.addGroup(start,count-start,material);
   const original=mesh.userData.homeMaterial,materials=Array.isArray(original)?[...original]:Array(6).fill(original);
-  materials[spec.face]=new T.MeshBasicMaterial({map:texture,side:T.DoubleSide});mesh.userData.homeMaterial=materials;
+  for(const face of spec.faces||[spec.face])materials[face]=new T.MeshBasicMaterial({toneMapped:false,map:texture,side:T.DoubleSide});mesh.userData.homeMaterial=materials;
   // No photograph is blended over another object. This replaces this face's paint.
   mesh.userData.surface.visualPhoto={number:surfaceSources[spec.key].photo,method:'Rectified source pixels attached to this surface'};
   mesh.userData.surface.sourcePhotos=[...new Set([...(mesh.userData.surface.sourcePhotos||[]),surfaceSources[spec.key].photo])];

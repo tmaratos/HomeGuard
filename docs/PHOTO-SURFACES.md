@@ -1,6 +1,6 @@
 # Actual photograph-to-surface mapping preview
 
-URL: `?render=photos`. This opt-in preview starts in the kitchen. The normal view does not enable these textures or replace its canopy geometry.
+URL: `?render=photos`. This opt-in preview starts in the kitchen. The normal view enables only the corrected fixture-specific photo mappings. Broader architectural mapping and canopy replacement remain opt-in.
 
 Individual source-image quadrilaterals are manually selected in normalized pixel coordinates. An eight-parameter projective transform rectifies each quadrilateral into a face texture, using bilinear resampling of the actual listing pixels. Object fronts use the full rectified patch over their own local face UVs. Architectural floor/deck/roof/brick/siding/grass patches use repeated world-scale UVs. They are appearance references, not recovered exact positions or dimensions.
 
@@ -10,4 +10,4 @@ Source numbers and manually selected corners are recorded in `src/photo-surfaces
 
 Coverage is partial. The authored house geometry, adjacency and exterior placement still differ from the photographs. Photos do not cover every face; missing faces use the existing fallback. Repetition, foliage-card silhouettes, baked photographic lighting, low source resolution and some mismatch remain. The street has no ground-level source photo. This preview is not the completed lifelike house requested by the user.
 
-Validation: 43 JavaScript tests pass, including projective corner correspondence and degenerate-input rejection. Browser review covered actual kitchen fronts, continuous movement, opening the photo-mapped refrigerator door, exterior turning and the opt-in preview entry point. No console errors were recorded. Photograph placement was adjusted after rejecting patches with unrelated shrubs and hood overlap. Test success does not validate complete visual fidelity.
+Validation: 47 JavaScript tests pass, including projective corner correspondence and degenerate-input rejection. Browser review covered actual kitchen fronts, continuous movement, opening the photo-mapped refrigerator door, exterior turning and the opt-in preview entry point. No console errors were recorded. Photograph placement was adjusted after rejecting patches with unrelated shrubs and hood overlap. Test success does not validate complete visual fidelity.
