@@ -33,7 +33,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-41 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+43 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
@@ -78,3 +78,9 @@ Exterior appearances reference listing photos 1-3 and 28-31. Street ground-level
 ## Opening and storage interactions
 
 All modeled demo doors, closet panels, cabinet doors, drawers, windows, refrigerator/oven doors and the shower panel have opening mechanisms. Select a component or its handle, then use E or the inspector's Open/Close button. Cabinet bodies with two doors offer separate buttons. Hardware follows its moving component; drawers include a tray and cabinets have hollow shells. Original object IDs are retained. See [interaction scope and verification](docs/INTERACTIONS.md).
+
+## Photographed surface preview
+
+Open [the photo-mapped preview](https://tmaratos.github.io/HomeGuard/?render=photos) to compare real source pixels attached to individual 3D parts. The regular view is unchanged. Manually selected source quadrilaterals are perspective-rectified pixel by pixel, then used as face textures on moving appliance/cabinet/door fronts and architectural surfaces. There is no full-room photo blended over other objects.
+
+This is partial visual coverage on approximate authored geometry, not a completed photorealistic house reconstruction. Unseen faces retain fallback materials; repeated ground and finish patches and photographic foliage cards remain visible approximations. See [mapping scope](docs/PHOTO-SURFACES.md).

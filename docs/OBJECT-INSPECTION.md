@@ -12,7 +12,7 @@ GLB imports register one record per mesh, using a SHA-256-derived model namespac
 
 ## Verification
 
-41 JavaScript tests pass. Added tests cover object classification, distinct identifiers, preservation of wall/opening IDs and measurement-source validation. Browser checks verified direct floor selection, floor/drawer/knob inventory selection, knob-to-door navigation, rejection of unsourced dimensions, save/reload persistence and a named synthetic GLB mesh record across reload. Temporary measurement and material fixtures were reset after checking. No browser console errors were recorded in these checks.
+43 JavaScript tests pass. Added tests cover object classification, distinct identifiers, preservation of wall/opening IDs and measurement-source validation. Browser checks verified direct floor selection, floor/drawer/knob inventory selection, knob-to-door navigation, rejection of unsourced dimensions, save/reload persistence and a named synthetic GLB mesh record across reload. Temporary measurement and material fixtures were reset after checking. No browser console errors were recorded in these checks.
 
 This change adds object records and geometry inspection. It does not implement projectile firing, penetration, ricochet or firing-angle outcome prediction.
 

@@ -22,6 +22,6 @@ SHR3- identifiers separate revised geometry from older saved records; previous r
 
 ## Verification
 
-41 JavaScript tests pass, including terrain grades, front-step elevation, continuous street-to-yard movement, basement levels and generated room arrivals. Browser checks verified street-to-yard walking, front-step ascent, opening the modeled front door and continuing inside, backyard/deck/garage context, the aerial-only street label and no browser console errors.
+43 JavaScript tests pass, including terrain grades, front-step elevation, continuous street-to-yard movement, basement levels and generated room arrivals. Browser checks verified street-to-yard walking, front-step ascent, opening the modeled front door and continuing inside, backyard/deck/garage context, the aerial-only street label and no browser console errors.
 
 The software does not calculate attacker paths, forced-entry methods, weapon positions or protective performance from this context.

@@ -9,7 +9,7 @@
     "realWorldScaleVerified": false,
     "collisionMeshProduced": false
   },
-  "javascriptTests": 41,
+  "javascriptTests": 43,
   "pythonInputTests": 2,
   "browserInteractionVerification": [
     "31-image capture import",
@@ -74,5 +74,19 @@
     "surveyedBoundary": false,
     "verifiedGrades": false,
     "intrusionPlanning": false
+  },
+  "photoSurfacePreview": {
+    "query": "render=photos",
+    "defaultEnabled": false,
+    "coverage": "Partial; not completed photorealistic reconstruction",
+    "method": "Manual source quadrilaterals rectified pixel by pixel and attached to individual mesh faces",
+    "worldScaleVerified": false,
+    "unseenGeometryRecovered": false,
+    "browserChecks": [
+      "Kitchen source photographs attached to cabinet/appliance surfaces",
+      "Continuous movement and photo-mapped refrigerator opening",
+      "Exterior turning and preview entry point",
+      "No console errors"
+    ]
   }
 }
