@@ -45,6 +45,33 @@ def prepare_images(source, destination):
             archive.close()
 
 
+def gravity_alignment(down_vectors, camera_centers):
+    """Estimate a level, centered frame from registered cameras.
+
+    Each down vector is a camera's image-down (+Y) axis in world coordinates.
+    People hold phones roughly upright while walking a home, so the average
+    of those vectors approximates gravity. Returns (rotation, translation) so
+    that rotation @ point + translation puts world up on +Y (the viewer's up)
+    and the mean camera position at the origin, which is about eye height.
+    """
+    import numpy as np
+    down = np.asarray(down_vectors, dtype=float).sum(axis=0)
+    if not np.isfinite(down).all() or np.linalg.norm(down) < 1e-9:
+        raise ValueError('Camera orientations do not indicate a consistent up direction.')
+    up = -down / np.linalg.norm(down)
+    target = np.array([0.0, 1.0, 0.0])
+    axis = np.cross(up, target)
+    sine, cosine = np.linalg.norm(axis), float(np.dot(up, target))
+    if sine < 1e-9:
+        rotation = np.eye(3) if cosine > 0 else np.diag([1.0, -1.0, -1.0])
+    else:
+        k = axis / sine
+        cross = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+        rotation = np.eye(3) + sine * cross + (1 - cosine) * cross @ cross
+    center = np.asarray(camera_centers, dtype=float).mean(axis=0)
+    return rotation, -rotation @ center
+
+
 def reconstruct(source, output):
     import pycolmap
     if output.exists():
@@ -75,10 +102,19 @@ def reconstruct(source, output):
         best = max(models.values(), key=lambda r: r.num_reg_images())
         if best.num_reg_images() < 3 or best.num_points3D() < 10:
             raise ValueError('Too few registered cameras or 3D points for a useful model.')
+        poses = [best.images[image_id] for image_id in best.reg_image_ids()]
+        rotation, translation = gravity_alignment(
+            [image.cam_from_world().rotation.matrix()[1] for image in poses],
+            [image.projection_center() for image in poses])
+        best.transform(pycolmap.Sim3d(1.0, pycolmap.Rotation3d(rotation), translation))
+        status.update(gravityAlignment='estimated-from-camera-orientation', origin='mean-camera-position')
+        (output / 'colmap-model').mkdir()
+        best.write(output / 'colmap-model')
+        status['colmapModel'] = 'colmap-model'
         best.export_PLY(output / 'homeguard.ply')
         (output / 'sparse-text').mkdir(exist_ok=True)
         best.write_text(output / 'sparse-text')
-        stage('sparse-model-ready', registeredImages=best.num_reg_images(), inputImages=len(records), points=best.num_points3D(), disconnectedModels=len(models), artifact='homeguard.ply', coverage='partial' if best.num_reg_images() < len(records) or len(models)>1 else 'all-input-cameras-registered', limitations=['Sparse point cloud; no watertight walls or collision mesh', 'Real-world scale and gravity alignment require calibration', 'Registration does not establish complete room coverage', 'No hidden-material or protective-performance inference'])
+        stage('sparse-model-ready', registeredImages=best.num_reg_images(), inputImages=len(records), points=best.num_points3D(), disconnectedModels=len(models), artifact='homeguard.ply', coverage='partial' if best.num_reg_images() < len(records) or len(models)>1 else 'all-input-cameras-registered', limitations=['Sparse point cloud; no watertight walls or collision mesh', 'Real-world scale requires calibration; up direction is estimated from camera orientation', 'Registration does not establish complete room coverage', 'No hidden-material or protective-performance inference'])
         return status
     except Exception as error:
         stage('failed', error=str(error))

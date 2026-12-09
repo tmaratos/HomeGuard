@@ -16,6 +16,7 @@ Development: `npm ci`, `npm run dev`. Production bundle: `npm run build`. JavaSc
 - Image/video storage and actual video-frame extraction (up to 120 frames by default), brightness and edge-information heuristics. These heuristics do not establish reconstruction success.
 - Reconstruction frame ZIP export retaining source capture names and video timestamps. Blueprints are excluded from photogrammetry images.
 - An offline CPU COLMAP processing job that estimates camera poses and reconstructs a sparse PLY point cloud. See [processing instructions](docs/PROCESSING.md).
+- An offline GPU Gaussian splat training job (Brush) that turns the same capture into a photorealistic scene, and splat scene import (PLY, SPZ, SPLAT, KSPLAT) for first-person walking. Splat PLYs are compressed to SPZ in the browser before storage.
 - GLB/PLY import, point-cloud hologram rendering, manual scale/orientation adjustment, retained model storage and three-point distance/angle/area measurements.
 - Blueprint PDF/image reference storage. Layer thickness records and joist width/depth/spacing/span fields tied to a drawing or measurement source.
 - Sourced material descriptions and dated construction-product milestones. Historical context does not silently assign materials or dimensions to a home.
@@ -23,7 +24,7 @@ Development: `npm ci`, `npm run dev`. Production bundle: `npm run build`. JavaSc
 
 ## What is not complete
 
-The web app does not automatically turn uploaded photos into a complete architectural mesh. The current reconstruction path requires a separate offline processing job and manual PLY import. Its output is sparse geometry, without room segmentation, verified gravity/scale, opening identification or a collision mesh. Imported point clouds support free navigation; they do not inherit the sample home's physics.
+The web app does not automatically turn uploaded photos into a complete architectural mesh. The current reconstruction path requires separate offline processing jobs and manual import. The sparse output is a point cloud; the splat output looks photorealistic where the camera saw surfaces, but neither has room segmentation, verified scale, opening identification or a collision mesh. Up direction is estimated from camera orientation. Imported point clouds support free navigation; they do not inherit the sample home's physics.
 
 Blueprint files are stored as evidence; automatic plan interpretation and model alignment remain unfinished. Scale/orientation adjustments are session-only. The demo has a main level and basement joined by authored stairs; their dimensions and relative room layout are unverified.
 
@@ -33,7 +34,7 @@ No projectile penetration, ricochet, shot-path optimization or intrusion instruc
 
 ## Verified, and limits of verification
 
-47 JavaScript tests and two Python input tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,219 points from nine synthetic views; its binary PLY parsed in the viewer loader. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
+50 JavaScript tests and nine Python tests pass. The actual photogrammetry pipeline recovered nine cameras and 7,218 points from nine synthetic views, leveled with the mean camera at the origin; its binary PLY parsed in the viewer loader. Splat training is tested against a simulated trainer; a 208,000-Gaussian synthetic room imported, compressed from 14.1 MB to 1.5 MB SPZ, rendered, walked, and restored after reload in the browser. A real Brush training run on captured video has not been verified yet. This validates the integration path, not real-home dimensional accuracy. Browser checks verified the new physical-evidence panel, 31-image import, frame preparation and backup export. See [verification record](docs/verification.json).
 
 ## Controls
 
